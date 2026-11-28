@@ -5,8 +5,7 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Listed rows, the page, search, sorting and title bar counts; rows are rebuilt once a real second while the game runs and when the
-    // page, search, sort or settings change. Lifetime: the window (Clear on open and close); the page and sort choice last for the session.
+    // Lifetime: the window (Clear on open and close); the page and sort choice last for the session.
     public static class SummaryData
     {
         private const float RefreshSeconds = 1f;

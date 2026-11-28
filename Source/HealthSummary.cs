@@ -203,7 +203,6 @@ namespace ColonistSummary
             sb.Clear();
         }
 
-        // Condition with its stage and body part, as the Health tab lists it
         private static string Line(Hediff hediff) => hediff.Part != null ? hediff.LabelCap + " (" + hediff.Part.Label + ")" : hediff.LabelCap;
     }
 }

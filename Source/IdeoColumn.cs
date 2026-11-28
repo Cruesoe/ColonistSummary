@@ -5,7 +5,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Ideoligion icon in its color; click to open it in the Ideoligions tab. Shown with Ideology outside classic mode
     public class IdeoColumn : SummaryColumn
     {
         private const float IconSize = 22f;

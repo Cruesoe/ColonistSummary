@@ -4,7 +4,7 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Reads the header style and column outlines set in UI Rethemed - Work's settings, or Classic without it; members are resolved once per session
+    // Reads UI Rethemed - Work's header style and column outlines, or Classic without it; resolved once per session
     public static class WorkHeaderStyle
     {
         private const string WorkPackageId = "LazyFridayStudio.UIRethemed.Work";

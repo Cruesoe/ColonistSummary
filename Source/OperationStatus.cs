@@ -5,7 +5,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // A pawn's queued operations and why the next one can't start yet, if it can't
     public class OperationStatus
     {
         public int count;

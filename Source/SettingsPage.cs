@@ -6,8 +6,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // The mod settings page on Core's settings cards: the Window card on the left, and on the right a card per page with its columns
-    // (and who the Health page lists), so the long lists get the full height
     [StaticConstructorOnStartup]
     public static class SettingsPage
     {
@@ -131,7 +129,6 @@ namespace ColonistSummary
             }
         }
 
-        // One tick per column or block; a column whose DLC is missing is greyed out with a tip naming it
         private static void Ticks(Listing_Standard listing, List<SummaryColumn> choices)
         {
             ColonistSummarySettings settings = Settings;
@@ -175,7 +172,6 @@ namespace ColonistSummary
             return summary;
         }
 
-        // Summaries for the two column cards, rebuilt when what they count changes
         private static void RefreshColumnSummaries()
         {
             ColonistSummarySettings settings = Settings;

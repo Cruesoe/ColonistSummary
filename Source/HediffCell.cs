@@ -2,7 +2,7 @@ using System.Text;
 
 namespace ColonistSummary
 {
-    // One health table cell built from a list of conditions: the worst one's text with "+N" for the rest, and a tip listing them all
+    // The worst condition's text with "+N" for the rest, and a tip listing them all
     public class HediffCell
     {
         public string text = "";

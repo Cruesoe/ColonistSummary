@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Overall sharp, blunt or heat armor with a gauge that fills at 100%
     public class ArmorColumn : SummaryColumn
     {
         private const float GaugeHeight = 4f;

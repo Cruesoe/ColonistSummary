@@ -4,7 +4,7 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // The vanilla medicine button, changeable right in the table, for the same pawns the Health tab offers it to
+    // For the same pawns the Health tab offers it to
     public class MedicalCareColumn : SummaryColumn
     {
         private const float ButtonWidth = 32f;

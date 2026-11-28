@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ColonistSummary
 {
-    // Sorts by name; the pinned name cell itself is drawn by SummaryTable
+    // The pinned name cell itself is drawn by SummaryTable
     public class NameColumn : SummaryColumn
     {
         public NameColumn()

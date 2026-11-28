@@ -6,7 +6,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Weapons or worn apparel as item slots; hover for the item, click for its info card
     public class GearColumn : SummaryColumn
     {
         private const float SlotSize = 28f;

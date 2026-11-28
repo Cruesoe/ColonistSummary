@@ -7,7 +7,7 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Headings for runs of narrow columns (skills, capacities), drawn like UI Rethemed - Work's job headings in the style chosen there
+    // Drawn like UI Rethemed - Work's job headings, in the style chosen there
     public static class BlockHeader
     {
         private const float LabelRow = 20f;
@@ -38,7 +38,6 @@ namespace ColonistSummary
             anyBlock = false;
         }
 
-        // Sizes the headings for the page's shown columns
         public static void Measure(List<SummaryColumn> columns)
         {
             longestLabel = 0f;
@@ -175,8 +174,7 @@ namespace ColonistSummary
             }
         }
 
-        // Rotates about the pivot, then moves the pivot back where it was drawn: the 1.7 GUI backend's rotation drifts with
-        // the window's position and the UI scale. Same correction as UI Rethemed - Work's headings; plain rotation without that backend
+        // Moves the pivot back after rotating: the 1.7 GUI backend's rotation drifts with the window's position and the UI scale, as in UI Rethemed - Work
         private static void Rotate(float angle, Vector2 pivot)
         {
             bool before = DrawnAt(pivot, out Vector2 screen);
@@ -220,7 +218,6 @@ namespace ColonistSummary
         // How far a slanted line's top leans right of its foot
         public static float Slant(float height) => height / SlantTan;
 
-        // A slanted line up the headings from the column edge at lx, as in Work
         public static void ColumnLine(float lx, float height)
         {
             float shift = height / SlantTan;
@@ -266,7 +263,6 @@ namespace ColonistSummary
         // Session lifetime: hover bands per size, at most eight kept
         private static readonly Dictionary<(int, int, int), Texture2D> bandTexes = new Dictionary<(int, int, int), Texture2D>();
 
-        // Hover fill for a slanted heading: the column's band leaning right with the labels
         private static void SlantedBand(Rect cell, Color color)
         {
             Rect position = new Rect(Mathf.Round(cell.x), cell.y, Mathf.Round(cell.width + cell.height / SlantTan), cell.height);

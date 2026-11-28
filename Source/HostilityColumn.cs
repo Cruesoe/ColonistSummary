@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // The game's fight-or-flee button, changeable right in the table
     public class HostilityColumn : SummaryColumn
     {
         private const float ButtonSize = 24f;

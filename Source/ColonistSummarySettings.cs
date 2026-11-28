@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Window size, as the UI Rethemed tabs offer it, whether the tab shrinks to its rows, hidden columns and who the Health page lists
     public class ColonistSummarySettings : ModSettings
     {
         public readonly TabSize size = new TabSize(new FloatRange(0.7f, 1.3f), new FloatRange(0.8f, 1.2f), true, true);

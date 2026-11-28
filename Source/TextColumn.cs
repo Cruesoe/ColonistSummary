@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // A centered value from the pawn's cached summary, with an optional hover card, sorted by its number
     public abstract class TextColumn : SummaryColumn
     {
         protected abstract string CellText(PawnSummary row);

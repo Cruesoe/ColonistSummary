@@ -236,7 +236,6 @@ namespace ColonistSummary
             jobText = job;
         }
 
-        // Mood against the break thresholds; a mental state replaces it, in red
         private void RefreshMood(Pawn pawn)
         {
             Need_Mood? mood = pawn.needs?.mood;
@@ -258,7 +257,6 @@ namespace ColonistSummary
             moodTip = "ColonistSummary_MoodTip".Translate(mood.MoodString.CapitalizeFirst(), moodLevel.ToStringPercent(), breakMinor.ToStringPercent(), breakMajor.ToStringPercent(), breakExtreme.ToStringPercent());
         }
 
-        // Green when the colonist won't bleed out soon (or is deathless), yellow within a day, red within half a day
         private void RefreshBleeding(Pawn pawn, List<Hediff> hediffs)
         {
             Hediff? bloodLoss = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);

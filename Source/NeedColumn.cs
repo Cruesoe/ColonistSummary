@@ -5,7 +5,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // One need (food, rest, recreation) as a bar with its level: red under 15%, yellow under 30%; hover for the game's need card
     public class NeedColumn : SummaryColumn
     {
         private const float BarHeight = 8f;

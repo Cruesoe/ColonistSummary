@@ -7,7 +7,7 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Every column of each page in table order, with one per skill and per capacity; session lifetime, from defs and translations only
+    // Session lifetime, from defs and translations only
     [StaticConstructorOnStartup]
     public static class SummaryColumns
     {
@@ -109,7 +109,6 @@ namespace ColonistSummary
             choices.Add(column);
         }
 
-        // A settings entry standing for a whole block of columns
         private static SummaryColumn Block(string key, Texture2D icon) => new UsualOrderColumn
         {
             key = key,

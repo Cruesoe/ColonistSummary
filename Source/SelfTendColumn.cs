@@ -5,8 +5,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Allow self-tend, as on the vanilla Health tab: greyed out for colonists who can never doctor, with the same warning
-    // when they're allowed but not assigned to doctoring
     public class SelfTendColumn : SummaryColumn
     {
         private const float TickSize = 22f;

@@ -3,7 +3,7 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // One column of a table page: heading, cell and sort order; built once per session
+    // Built once per session
     public abstract class SummaryColumn
     {
         public string label = "";

@@ -6,7 +6,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // The Summary tab in the UI Rethemed look: title bar with the colony's numbers, search and sort menu, then the colonists table
     public class MainTabWindow_ColonistSummary : MainTabWindow
     {
         private const string Part = "Colonist Summary";
@@ -59,8 +58,7 @@ namespace ColonistSummary
 
         protected override float Margin => 0f;
 
-        // The usual size is as wide as the columns and 80% of the screen high, scaled or filled by the size settings;
-        // with fit to colonists the height shrinks to the rows
+        // As wide as the columns and 80% of the screen high, scaled or filled by the size settings; fit to colonists shrinks it to the rows
         public override Vector2 RequestedTabSize
         {
             get
@@ -83,7 +81,6 @@ namespace ColonistSummary
             }
         }
 
-        // Resizes the open tab when the size settings or the rows change what it wants
         public override void WindowUpdate()
         {
             base.WindowUpdate();
@@ -190,7 +187,7 @@ namespace ColonistSummary
             CoreWidgets.SummaryStrip(new Rect(x + 12f, y, search.x - 8f - x - 12f, ControlHeight), SummaryData.stats);
         }
 
-        // One page switch; returns its right edge
+        // Returns its right edge
         private static float PageButton(float x, float y, float width, SummaryPage page, string label, Texture2D icon, string tip)
         {
             bool on = SummaryData.page == page;

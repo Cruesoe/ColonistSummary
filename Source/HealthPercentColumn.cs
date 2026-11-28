@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ColonistSummary
 {
-    // Overall health as the colonist bar sums it: green from 80%, yellow from 40%, red below
+    // Overall health as the colonist bar sums it
     public class HealthPercentColumn : TextColumn
     {
         public HealthPercentColumn()

@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // One capacity as a percentage: dim at full, green above, yellow below, red under half; hover for what affects it
     public class CapacityColumn : BlockColumn
     {
         public readonly PawnCapacityDef capacity;

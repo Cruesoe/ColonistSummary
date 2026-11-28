@@ -4,8 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Bleeding heart with the time until death by blood loss: red within half a day, yellow within a day,
-    // and green with the bleed rate when the colonist won't bleed out soon
     public class BleedingColumn : SummaryColumn
     {
         private const float HeartSize = 18f;

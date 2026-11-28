@@ -4,8 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Mood bar with the minor, major and extreme break thresholds marked: green above minor, yellow above major, red below;
-    // a mental state shows instead, in red
     public class MoodColumn : SummaryColumn
     {
         private const float BarHeight = 8f;

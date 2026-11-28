@@ -5,7 +5,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // One skill as a box tinted by level, with its passion and the theme's skill card on hover
     public class SkillColumn : BlockColumn
     {
         public override Texture HeadingIcon => SkillRow.Icon(skill);

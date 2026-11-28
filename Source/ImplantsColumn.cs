@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Prosthetics, bionics and implants as small item icons, with "+N" past the column's room; hover for each and its body part
     [StaticConstructorOnStartup]
     public class ImplantsColumn : SummaryColumn
     {

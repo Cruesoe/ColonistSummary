@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // The worst disease the colonist is building immunity to: green while immunity is winning, yellow when only just, red while the disease is
     [StaticConstructorOnStartup]
     public class InfectionColumn : SummaryColumn
     {

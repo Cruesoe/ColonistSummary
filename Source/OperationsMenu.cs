@@ -8,8 +8,7 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // The Health tab's add-operation menu for a pawn, listing the same operations with vanilla's own options
-    // (confirmations, implant checks, info cards); falls back to plain options if that method changes
+    // The Health tab's add-operation menu with vanilla's own options; falls back to plain options if that method changes
     public static class OperationsMenu
     {
         // Resolved once per session
@@ -33,8 +32,7 @@ namespace ColonistSummary
             Find.WindowStack.Add(new Menu(options));
         }
 
-        // A float menu that leaves room on its right for vanilla's ingredients popup, which otherwise gets pushed back over
-        // the menu near the screen edge and flickers with it under the mouse
+        // Leaves room on its right for vanilla's ingredients popup, which otherwise flickers over the menu near the screen edge
         private class Menu : FloatMenu
         {
             private const float InfoRoom = 330f;

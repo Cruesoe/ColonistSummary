@@ -7,7 +7,6 @@ using Verse.Sound;
 
 namespace ColonistSummary
 {
-    // The colonists panel: column headings and one row per colonist, with the name column pinned while the table scrolls sideways
     public static class SummaryTable
     {
         public const float NameWidth = 230f;
@@ -139,7 +138,6 @@ namespace ColonistSummary
                         skill++;
                         if (BlockHeader.IsBlockEnd(columns, i))
                         {
-                            // Divider between a block and the next column
                             float gap = BlockHeader.TrailingGap;
                             Theme.Fill(new Rect(Mathf.Round(x + column.width + gap / 2f), rect.height - HeadingHeight, 1f, HeadingHeight - 4f), Faces.Fade(Theme.BGLight, 0.6f));
                             x += gap;
@@ -247,7 +245,7 @@ namespace ColonistSummary
             }
         }
 
-        // Portrait and name; click to select the colonist and jump to them, as the vanilla tabs do
+        // Click selects the colonist and jumps to them, as the vanilla tabs do
         private static void NameCell(Rect cell, PawnSummary summary)
         {
             Rect portrait = new Rect(cell.x + 4f, Mathf.Round(cell.center.y - PortraitSize / 2f), PortraitSize, PortraitSize);

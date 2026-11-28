@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace ColonistSummary
 {
-    // Theme colors for each danger level
     public static class DangerLook
     {
         public static Color Accent(Danger danger)

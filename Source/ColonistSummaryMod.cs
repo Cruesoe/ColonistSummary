@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Loads the settings and draws them on Core's settings cards
     public class ColonistSummaryMod : Mod
     {
         public static ColonistSummaryMod? Instance { get; private set; }

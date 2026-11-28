@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Queued operations, colored by whether the next can start (green), is paused (yellow) or is stuck (red), with an add button
     [StaticConstructorOnStartup]
     public class OperationsColumn : SummaryColumn
     {

@@ -5,7 +5,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // A health cell listing conditions (tending, missing parts, chronic, other): the worst one with "+N", colored by danger, all of them on hover
     public class HediffCellColumn : SummaryColumn
     {
         private const float IconSize = 16f;

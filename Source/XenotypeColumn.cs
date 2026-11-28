@@ -5,7 +5,6 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Xenotype icon, shown with Biotech
     public class XenotypeColumn : SummaryColumn
     {
         private const float IconSize = 22f;
