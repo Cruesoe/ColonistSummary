@@ -51,13 +51,19 @@ namespace ColonistSummary
         }
 
         // Disabled skills sort lowest; equal levels sort by passion
-        public override int Compare(PawnSummary a, PawnSummary b) => Value(a).CompareTo(Value(b));
+        public override int Compare(PawnSummary a, PawnSummary b)
+        {
+            SkillRecord? x = Record(a);
+            SkillRecord? y = Record(b);
+            if (x == null || y == null) return (x != null).CompareTo(y != null);
+            int byLevel = x.GetLevel().CompareTo(y.GetLevel());
+            return byLevel != 0 ? byLevel : ((int)x.passion).CompareTo((int)y.passion);
+        }
 
-        private int Value(PawnSummary row)
+        private SkillRecord? Record(PawnSummary row)
         {
             SkillRecord? record = row.pawn.skills?.GetSkill(skill);
-            if (record == null || record.TotallyDisabled) return -1;
-            return record.GetLevel() * 3 + (int)record.passion;
+            return record == null || record.TotallyDisabled ? null : record;
         }
     }
 }
