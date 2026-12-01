@@ -38,7 +38,6 @@ namespace ColonistSummary
         private readonly Dictionary<string, string> truncated = new Dictionary<string, string>();
         // Session lifetime: skill tooltips by row and skill, rebuilt when the level or passion changes
         private readonly Dictionary<int, (int level, Passion passion, string text)> skillTips = new Dictionary<int, (int, Passion, string)>();
-        private string focusedSearch = "";
 
         public static void Use(Skin skin) => Current = skin;
 
@@ -151,16 +150,27 @@ namespace ColonistSummary
 
         public virtual void StopSearchOnClickAway()
         {
-            if (focusedSearch.Length > 0 && Event.current.type == EventType.MouseDown && GUI.GetNameOfFocusedControl() != focusedSearch) focusedSearch = "";
         }
 
-        // True when the text changed
+        // True when the text changed; a click outside or Escape lets go of the keyboard, as the game's search boxes do
         public virtual bool Search(Rect rect, ref string text, string control, string hint, string found)
         {
+            Event e = Event.current;
+            if (GUI.GetNameOfFocusedControl() == control)
+            {
+                if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
+                {
+                    UI.UnfocusCurrentControl();
+                    e.Use();
+                }
+                else if (e.type == EventType.MouseDown && !rect.Contains(e.mousePosition))
+                {
+                    UI.UnfocusCurrentControl();
+                }
+            }
             GUI.SetNextControlName(control);
             string next = Widgets.TextField(rect, text);
             bool focused = GUI.GetNameOfFocusedControl() == control;
-            if (focused) focusedSearch = control;
             if (next.Length == 0 && !focused) Line(rect.ContractedBy(6f, 0f), hint, TextFaint, TextAnchor.MiddleLeft);
             if (next == text) return false;
             text = next;
