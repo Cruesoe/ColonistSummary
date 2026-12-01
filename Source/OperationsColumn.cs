@@ -1,4 +1,3 @@
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -10,7 +9,6 @@ namespace ColonistSummary
         private const float AddSize = 24f;
         private const float DotSize = 8f;
 
-        private static readonly Texture2D AddTex = CoreWidgets.Icon("plus");
 
         // Session lifetime, from translations only
         private static string? addTitle;
@@ -35,7 +33,7 @@ namespace ColonistSummary
                 addTitle ??= "ColonistSummary_AddOperation".Translate();
                 addTip ??= "ColonistSummary_AddOperationTip".Translate();
                 Rect add = new Rect(right - AddSize, Mathf.Round(rect.center.y - AddSize / 2f), AddSize, AddSize);
-                if (CoreWidgets.HeaderButton(add, AddTex, Theme.HighlightGreen, addTitle, addTip, 14f))
+                if (Skin.Current.AddButton(add, addTitle, addTip))
                 {
                     OperationsMenu.Open(pawn);
                 }
@@ -44,10 +42,10 @@ namespace ColonistSummary
             if (ops.count == 0) return;
             Rect text = new Rect(rect.x + 6f, rect.y, right - rect.x - 6f, rect.height);
             Rect dot = new Rect(text.x, Mathf.Round(rect.center.y - DotSize / 2f), DotSize, DotSize);
-            Rounded.Fill(dot, DangerLook.Accent(ops.danger));
+            Skin.Current.Face(dot, DangerLook.Accent(ops.danger));
             text.xMin = dot.xMax + 6f;
-            CoreWidgets.Line(text, ops.text, Theme.TextBright, GameFont.Small, TextAnchor.MiddleLeft);
-            CoreWidgets.Tip(new Rect(rect.x, rect.y, right - rect.x, rect.height), label, ops.tip, null, DangerLook.Accent(ops.danger));
+            Skin.Current.Line(text, ops.text, Skin.Current.TextBright, TextAnchor.MiddleLeft);
+            Skin.Current.Tip(new Rect(rect.x, rect.y, right - rect.x, rect.height), label, ops.tip, DangerLook.Accent(ops.danger));
         }
 
         // Stuck operations first when sorted descending, then paused, then the rest by how many are queued

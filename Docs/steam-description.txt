@@ -1,6 +1,6 @@
 [b]Adds a Summary tab that shows every colonist on one row, with a Summary page for skills, gear and protection and a Health page for everything medical.[/b]
 
-See at a glance who's bleeding out, who needs tending, who's waiting on an operation, who's best at what and who's under-armored, without clicking through each colonist's tabs. It's built on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed - Core[/url] and matches the look of the UI Rethemed tabs.
+See at a glance who's bleeding out, who needs tending, who's waiting on an operation, who's best at what and who's under-armored, without clicking through each colonist's tabs. It looks like the game's own windows, and takes on the look of the UI Rethemed tabs when [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed - Core[/url] is active.
 
 [h2]Summary page[/h2]
 [list]
@@ -41,13 +41,13 @@ See at a glance who's bleeding out, who needs tending, who's waiting on an opera
 
 [h2]Settings[/h2]
 [list]
-[*][b]Window size[/b]: fit the tab to the screen width or height, or scale it from 70% to 130% of its usual width and 80% to 120% of its usual height, as on the other UI Rethemed tabs.
+[*][b]Window size[/b]: fit the tab to the screen width or height, or scale it from 70% to 130% of its usual width and 80% to 120% of its usual height.
 [*][b]Height fits the colonists[/b]: the tab is only as tall as its rows need, growing as colonists join, up to the height above. On by default.
 [*][b]Columns[/b]: show or hide any column on either page, and choose whether the Health page lists prisoners and animals.
 [/list]
 
 [h2]Compatibility[/h2]
-Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed - Core[/url].
+With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed - Core[/url], the tab and the settings page take on its look. Not needed otherwise.
 Safe to add to or remove from an existing save.
 
 [h2]Credits[/h2]

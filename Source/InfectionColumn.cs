@@ -1,4 +1,3 @@
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -9,7 +8,6 @@ namespace ColonistSummary
     {
         private const float IconSize = 16f;
 
-        private static readonly Texture2D VirusTex = CoreWidgets.Icon("virus");
 
         public override bool HeadingLeft => true;
 
@@ -23,10 +21,10 @@ namespace ColonistSummary
             if (row.infectionText.Length == 0) return;
             Color accent = DangerLook.Accent(row.infectionDanger);
             Rect icon = new Rect(rect.x + 6f, Mathf.Round(rect.center.y - IconSize / 2f), IconSize, IconSize);
-            CoreWidgets.DrawIcon(icon, VirusTex, accent);
+            Skin.Current.DrawIcon(icon, Skin.Current.Icon("virus"), accent);
             Rect text = new Rect(icon.xMax + 5f, rect.y, rect.xMax - icon.xMax - 7f, rect.height);
-            CoreWidgets.Line(text, row.infectionText, DangerLook.Text(row.infectionDanger), GameFont.Small, TextAnchor.MiddleLeft);
-            CoreWidgets.Tip(rect, label, row.infectionTip, null, accent);
+            Skin.Current.Line(text, row.infectionText, DangerLook.Text(row.infectionDanger), TextAnchor.MiddleLeft);
+            Skin.Current.Tip(rect, label, row.infectionTip, accent);
         }
 
         // Losing races first when sorted descending, soonest death first, then close races, then winning ones

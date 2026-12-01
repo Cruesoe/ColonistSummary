@@ -1,4 +1,3 @@
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -19,10 +18,10 @@ namespace ColonistSummary
         {
             if (row.bleedText.Length == 0) return;
             Rect heart = new Rect(rect.x + 6f, Mathf.Round(rect.center.y - HeartSize / 2f), HeartSize, HeartSize);
-            CoreWidgets.BleedingHeart(heart, row.bloodLeft, row.bleedRate, true);
+            Skin.Current.BleedingHeart(heart, row.bloodLeft, row.bleedRate);
             Rect text = new Rect(heart.xMax + 4f, rect.y, rect.xMax - heart.xMax - 6f, rect.height);
-            CoreWidgets.Line(text, row.bleedText, DangerLook.Text(row.bleedDanger), GameFont.Small, TextAnchor.MiddleLeft);
-            CoreWidgets.Tip(rect, label, row.bleedTip, null, DangerLook.Accent(row.bleedDanger));
+            Skin.Current.Line(text, row.bleedText, DangerLook.Text(row.bleedDanger), TextAnchor.MiddleLeft);
+            Skin.Current.Tip(rect, label, row.bleedTip, DangerLook.Accent(row.bleedDanger));
         }
 
         // Soonest death first when sorted descending, then the fastest bleeding

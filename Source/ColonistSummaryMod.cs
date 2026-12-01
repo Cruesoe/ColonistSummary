@@ -1,4 +1,4 @@
-using UIRethemed.Core;
+using System;
 using UnityEngine;
 using Verse;
 
@@ -19,9 +19,15 @@ namespace ColonistSummary
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            SettingsPage.Draw(inRect);
-            SettingsCards.ThemeButton(inRect, SettingsCategory());
-            Theme.Reset();
+            try
+            {
+                Skin.Current.DrawSettings(inRect);
+            }
+            catch (Exception ex) when (Skin.Themed)
+            {
+                Skin.FallBack(ex);
+            }
+            Skin.Current.Reset();
         }
     }
 }

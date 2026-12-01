@@ -1,4 +1,3 @@
-using UIRethemed.Core;
 using UnityEngine;
 
 namespace ColonistSummary
@@ -15,7 +14,7 @@ namespace ColonistSummary
         // Coldest-tolerant first when sorted descending
         protected override float Value(PawnSummary row) => -row.comfyMin;
 
-        protected override Color CellColor(PawnSummary row) => row.comfyNow ? Theme.TextGreen : Theme.TextBright;
+        protected override Color CellColor(PawnSummary row) => row.comfyNow ? Skin.Current.TextGreen : Skin.Current.TextBright;
 
         protected override string CellTip(PawnSummary row) => row.comfyTip;
     }

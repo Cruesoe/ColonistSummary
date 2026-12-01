@@ -1,5 +1,4 @@
 using System;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -27,11 +26,11 @@ namespace ColonistSummary
             Color accent = DangerLook.Accent(need.danger);
             Rect inner = new Rect(rect.x + 6f, rect.y, rect.width - 12f, rect.height);
             Rect text = new Rect(inner.x, rect.y, TextWidth, rect.height);
-            CoreWidgets.Line(text, need.text, DangerLook.Text(need.danger), GameFont.Small, TextAnchor.MiddleLeft);
+            Skin.Current.Line(text, need.text, DangerLook.Text(need.danger), TextAnchor.MiddleLeft);
             Rect bar = new Rect(text.xMax + 4f, Mathf.Round(rect.center.y - BarHeight / 2f), inner.xMax - text.xMax - 4f, BarHeight);
-            Rounded.Fill(bar, Theme.BGDark);
-            Rounded.Fill(new Rect(bar.x, bar.y, Mathf.Max(2f, bar.width * need.level), bar.height), accent);
-            CoreWidgets.Tip(rect, label, need.tip, null, accent);
+            Skin.Current.Face(bar, Skin.Current.BGDark);
+            Skin.Current.Face(new Rect(bar.x, bar.y, Mathf.Max(2f, bar.width * need.level), bar.height), accent);
+            Skin.Current.Tip(rect, label, need.tip, accent);
         }
 
         public override int Compare(PawnSummary a, PawnSummary b) => needOf(a).level.CompareTo(needOf(b).level);

@@ -1,6 +1,5 @@
 using System;
 using RimWorld;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -26,7 +25,6 @@ namespace ColonistSummary
         private static string? searchTitle;
         private static string? searchTip;
         private static string? sortMenuTitle;
-        private static string? failed;
         private static string? summaryLabel;
         private static string? summaryTip;
         private static string? healthLabel;
@@ -36,24 +34,20 @@ namespace ColonistSummary
 
         private readonly Action draw;
         private readonly Action close;
-        private readonly Func<SortChoices> sortChoices;
-        private readonly Func<bool> isOpen;
         private Rect inner;
         private float openedAt;
         private int laidOut = -1;
         private string sortLabel = "";
         private string sortTip = "";
         private string searchFound = "";
-        private SortChoices? choices;
+        private SortList? choices;
         private int choicesKey = -1;
 
         public MainTabWindow_ColonistSummary()
         {
             doWindowBackground = false;
             draw = DrawContents;
-            close = () => Failsafe.Later(() => Find.MainTabsRoot.EscapeCurrentTab());
-            sortChoices = SortChoices;
-            isOpen = () => Find.WindowStack.IsOpen(this);
+            close = () => Find.MainTabsRoot.EscapeCurrentTab();
         }
 
         protected override float Margin => 0f;
@@ -96,13 +90,12 @@ namespace ColonistSummary
             searchTitle ??= "ColonistSummary_Search".Translate();
             searchTip ??= "ColonistSummary_SearchTip".Translate();
             sortMenuTitle ??= "ColonistSummary_SortMenu".Translate();
-            failed ??= "ColonistSummary_Failed".Translate();
             summaryLabel ??= "ColonistSummary_Page_Summary".Translate();
             summaryTip ??= "ColonistSummary_Page_SummaryTip".Translate();
             healthLabel ??= "ColonistSummary_Page_Health".Translate();
             healthTip ??= "ColonistSummary_Page_HealthTip".Translate();
-            summaryWidth = Mathf.Ceil(CoreWidgets.Width(summaryLabel) + 44f);
-            healthWidth = Mathf.Ceil(CoreWidgets.Width(healthLabel) + 44f);
+            summaryWidth = Mathf.Ceil(Skin.Current.ButtonWidth(summaryLabel) + 20f);
+            healthWidth = Mathf.Ceil(Skin.Current.ButtonWidth(healthLabel) + 20f);
             laidOut = -1;
             choices = null;
             base.PreOpen();
@@ -111,7 +104,7 @@ namespace ColonistSummary
         public override void PostOpen()
         {
             base.PostOpen();
-            openedAt = ThemeMotion.Now;
+            openedAt = Skin.Current.Now;
         }
 
         public override void PostClose()
@@ -125,21 +118,14 @@ namespace ColonistSummary
             SummaryData.Refresh();
             if (laidOut != SummaryData.version) Relabel();
             inner = inRect;
-            if (Failsafe.Failed(Part))
-            {
-                Rounded.WindowBackground(inRect, Corners.TopRight);
-                CoreWidgets.Empty(inRect, failed);
-                return;
-            }
+            if (Skin.Current.Failed(Part)) Skin.FallBack(null);
             try
             {
-                Failsafe.Run(Part, draw);
+                if (!Skin.Current.Run(Part, draw)) Skin.FallBack(null);
             }
-            finally
+            catch (Exception ex) when (Skin.Themed)
             {
-                CoreWidgets.HoldTips = false;
-                Theme.CloseScrolls();
-                Theme.Reset();
+                Skin.FallBack(ex);
             }
         }
 
@@ -148,17 +134,17 @@ namespace ColonistSummary
         {
             laidOut = SummaryData.version;
             sortLabel = SummaryData.sortBy.label;
-            string direction = SummaryData.descending ? "UIRethemedCore_Descending".Translate() : "UIRethemedCore_Ascending".Translate();
+            string direction = SummaryData.descending ? "ColonistSummary_Descending".Translate() : "ColonistSummary_Ascending".Translate();
             sortTip = "ColonistSummary_SortButtonTip".Translate(sortLabel, direction);
             searchFound = "ColonistSummary_SearchFound".Translate(SummaryData.shown.Count);
         }
 
-        private float Age => ThemeMotion.On ? ThemeMotion.Now - openedAt : float.MaxValue;
+        private float Age => Skin.Current.Animates ? Skin.Current.Now - openedAt : float.MaxValue;
 
         private void DrawContents()
         {
-            SearchField.StopOnClickAway();
-            Rounded.WindowBackground(inner, Corners.TopRight);
+            Skin.Current.StopSearchOnClickAway();
+            Skin.Current.WindowBackground(inner);
             Rect rect = inner.ContractedBy(Pad);
             Rect titleBar = new Rect(rect.x, rect.y, rect.width, TitleHeight);
             TitleBar(titleBar);
@@ -167,31 +153,32 @@ namespace ColonistSummary
 
         private void TitleBar(Rect rect)
         {
-            Rect room = CoreWidgets.TitleBar(rect, SummaryColumns.TitleTex, def.LabelCap, Age, close, ColonistSummaryMod.Instance);
+            Skin s = Skin.Current;
+            Rect room = s.TitleBar(rect, s.Icon(SummaryColumns.TitleIcon), def.LabelCap, Age, close);
             float y = Mathf.Round(rect.center.y - ControlHeight / 2f);
 
-            float sortWidth = SortMenu.ButtonWidth(sortLabel);
+            float sortWidth = s.SortButtonWidth(sortLabel);
             Rect sort = new Rect(room.xMax - sortWidth, y, sortWidth, ControlHeight);
-            SortMenu.Button(sort, new Rect(windowRect.position + sort.position, sort.size), sortLabel, SummaryData.descending, sortTip, sortChoices, isOpen);
+            s.SortButton(sort, new Rect(windowRect.position + sort.position, sort.size), sortLabel, SummaryData.descending, sortTip, SortChoices());
 
             float searchWidth = Mathf.Clamp(sort.x - 4f - room.x - 32f, MinSearchWidth, MaxSearchWidth);
             Rect search = new Rect(sort.x - 4f - searchWidth, y, searchWidth, ControlHeight);
-            if (SearchField.Draw(search, ref SummaryData.search, SearchControl, searchHint, searchFound))
+            if (s.Search(search, ref SummaryData.search, SearchControl, searchHint!, searchFound))
             {
                 SummaryData.SetDirty();
             }
-            CoreWidgets.Tip(search, searchTitle, searchTip);
+            Skin.Current.Tip(search, searchTitle!, searchTip);
 
-            float x = PageButton(room.x + 16f, y, summaryWidth, SummaryPage.Summary, summaryLabel!, SummaryColumns.ColonistsTex, summaryTip!);
-            x = PageButton(x + 4f, y, healthWidth, SummaryPage.Health, healthLabel!, SummaryColumns.HealthTex, healthTip!);
-            CoreWidgets.SummaryStrip(new Rect(x + 12f, y, search.x - 8f - x - 12f, ControlHeight), SummaryData.stats);
+            float x = PageButton(room.x + 16f, y, summaryWidth, SummaryPage.Summary, summaryLabel!, s.Icon(SummaryColumns.ColonistsIcon), summaryTip!);
+            x = PageButton(x + 4f, y, healthWidth, SummaryPage.Health, healthLabel!, s.Icon(SummaryColumns.HealthIcon), healthTip!);
+            s.SummaryStrip(new Rect(x + 12f, y, search.x - 8f - x - 12f, ControlHeight), SummaryData.stats);
         }
 
         // Returns its right edge
-        private static float PageButton(float x, float y, float width, SummaryPage page, string label, Texture2D icon, string tip)
+        private static float PageButton(float x, float y, float width, SummaryPage page, string label, Texture2D? icon, string tip)
         {
             bool on = SummaryData.page == page;
-            if (CoreWidgets.Button(new Rect(x, y, width, ControlHeight), label, icon, Theme.HighlightGreen, true, tip, GameFont.Small, label, on) && !on)
+            if (Skin.Current.Button(new Rect(x, y, width, ControlHeight), label, icon, Skin.Current.Green, true, tip, label, on) && !on)
             {
                 SummaryData.SetPage(page);
             }
@@ -201,7 +188,7 @@ namespace ColonistSummary
         // Sort menu choices, read by the menu every frame; rebuilt when the page or its shown columns change
         private static int ChoicesKey => (int)SummaryData.page * 10000 + SummaryData.columns.Count;
 
-        private SortChoices SortChoices()
+        private SortList SortChoices()
         {
             if (choices == null || choicesKey != ChoicesKey)
             {
@@ -213,16 +200,16 @@ namespace ColonistSummary
             return choices;
         }
 
-        private SortChoices BuildChoices()
+        private SortList BuildChoices()
         {
-            SortChoices choices = new SortChoices
+            SortList choices = new SortList
             {
-                title = sortMenuTitle,
+                title = sortMenuTitle!,
                 sortBy = SummaryData.sortBy,
                 descending = SummaryData.descending,
-                pickSort = key =>
+                pick = column =>
                 {
-                    if (key is SummaryColumn column && column != SummaryData.sortBy)
+                    if (column != SummaryData.sortBy)
                     {
                         SummaryData.sortBy = column;
                         SummaryData.descending = column.startsDescending;
@@ -235,19 +222,19 @@ namespace ColonistSummary
                     SummaryData.SetDirty();
                 }
             };
-            Add(choices, SummaryColumns.Usual, Theme.HighlightGray);
-            Add(choices, SummaryColumns.Name, Theme.HighlightGray);
+            Add(choices, SummaryColumns.Usual, Skin.Current.Gray);
+            Add(choices, SummaryColumns.Name, Skin.Current.Gray);
             for (int i = 0; i < SummaryData.columns.Count; i++)
             {
                 SummaryColumn column = SummaryData.columns[i];
-                Add(choices, column, column is BlockColumn ? Theme.HighlightYellow : Theme.HighlightGreen);
+                Add(choices, column, column is BlockColumn ? Skin.Current.Yellow : Skin.Current.Green);
             }
             return choices;
         }
 
-        private static void Add(SortChoices choices, SummaryColumn column, Color accent)
+        private static void Add(SortList choices, SummaryColumn column, Color accent)
         {
-            choices.sorts.Add(new SortOption(column, column.label, column.icon, accent, column.tip));
+            choices.sorts.Add(new SortEntry(column, accent));
         }
     }
 }

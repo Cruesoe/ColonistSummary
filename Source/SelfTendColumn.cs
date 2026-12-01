@@ -1,5 +1,4 @@
 using RimWorld;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -22,7 +21,7 @@ namespace ColonistSummary
             if (!Shows(pawn)) return;
             bool able = !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Doctor);
             Rect tick = new Rect(Mathf.Round(rect.center.x - TickSize / 2f), Mathf.Round(rect.center.y - TickSize / 2f), TickSize, TickSize);
-            bool? clicked = CoreWidgets.Tick(tick, this, pawn.playerSettings.selfTend, Theme.HighlightGreen, able, false, false, -1f, label, row.Health.selfTendTip);
+            bool? clicked = Skin.Current.Tick(tick, this, pawn.playerSettings.selfTend, able, label, row.Health.selfTendTip);
             if (clicked == null || clicked.Value == pawn.playerSettings.selfTend) return;
             pawn.playerSettings.selfTend = clicked.Value;
             if (clicked.Value && pawn.workSettings != null && pawn.workSettings.GetPriority(WorkTypeDefOf.Doctor) == 0)

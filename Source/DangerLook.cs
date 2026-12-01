@@ -1,4 +1,3 @@
-using UIRethemed.Core;
 using UnityEngine;
 
 namespace ColonistSummary
@@ -9,9 +8,9 @@ namespace ColonistSummary
         {
             switch (danger)
             {
-                case Danger.Losing: return Theme.HighlightRed;
-                case Danger.Close: return Theme.HighlightYellow;
-                default: return Theme.HighlightGreen;
+                case Danger.Losing: return Skin.Current.Red;
+                case Danger.Close: return Skin.Current.Yellow;
+                default: return Skin.Current.Green;
             }
         }
 
@@ -19,9 +18,9 @@ namespace ColonistSummary
         {
             switch (danger)
             {
-                case Danger.Losing: return Theme.TextRed;
-                case Danger.Close: return Theme.TextYellow;
-                default: return Theme.TextGreen;
+                case Danger.Losing: return Skin.Current.TextRed;
+                case Danger.Close: return Skin.Current.TextYellow;
+                default: return Skin.Current.TextGreen;
             }
         }
     }

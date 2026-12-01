@@ -4,6 +4,6 @@ namespace ColonistSummary
 {
     public abstract class BlockColumn : SummaryColumn
     {
-        public abstract Texture HeadingIcon { get; }
+        public abstract Texture? HeadingIcon { get; }
     }
 }

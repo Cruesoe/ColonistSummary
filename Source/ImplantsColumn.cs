@@ -1,4 +1,3 @@
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -11,7 +10,6 @@ namespace ColonistSummary
         private const float Step = 25f;
         public const int IconsShown = 4;
 
-        private static readonly Texture2D DefaultTex = CoreWidgets.Icon("gear-six");
 
         public override bool HeadingLeft => true;
 
@@ -32,14 +30,14 @@ namespace ColonistSummary
                 Rect icon = new Rect(rect.x + 6f + i * Step, y, IconSize, IconSize);
                 ThingDef? def = health.implants[i];
                 if (def != null) Widgets.ThingIcon(icon, def);
-                else CoreWidgets.DrawIcon(icon.ContractedBy(3f), DefaultTex, Theme.HighlightGray);
+                else Skin.Current.DrawIcon(icon.ContractedBy(3f), Skin.Current.Icon("gear-six"), Skin.Current.Gray);
             }
             if (count > IconsShown)
             {
                 Rect more = new Rect(rect.x + 6f + IconsShown * Step, rect.y, rect.xMax - rect.x - 8f - IconsShown * Step, rect.height);
-                CoreWidgets.Line(more, health.implantMore, Theme.TextDim, GameFont.Small, TextAnchor.MiddleLeft);
+                Skin.Current.Line(more, health.implantMore, Skin.Current.TextDim, TextAnchor.MiddleLeft);
             }
-            CoreWidgets.Tip(rect, label, health.implantTip);
+            Skin.Current.Tip(rect, label, health.implantTip);
         }
 
         public override int Compare(PawnSummary a, PawnSummary b) => a.Health.implants.Count.CompareTo(b.Health.implants.Count);
