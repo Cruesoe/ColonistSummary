@@ -1,10 +1,9 @@
-using UIRethemed.Core;
+using System;
 using UnityEngine;
 using Verse;
 
 namespace ColonistSummary
 {
-    // Loads the settings and draws them on Core's settings cards
     public class ColonistSummaryMod : Mod
     {
         public static ColonistSummaryMod? Instance { get; private set; }
@@ -20,9 +19,15 @@ namespace ColonistSummary
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            SettingsPage.Draw(inRect);
-            SettingsCards.ThemeButton(inRect, SettingsCategory());
-            Theme.Reset();
+            try
+            {
+                Skin.Current.DrawSettings(inRect);
+            }
+            catch (Exception ex) when (Skin.Themed)
+            {
+                Skin.FallBack(ex);
+            }
+            Skin.Current.Reset();
         }
     }
 }

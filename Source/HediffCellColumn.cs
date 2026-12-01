@@ -1,11 +1,9 @@
 using System;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
 namespace ColonistSummary
 {
-    // A health cell listing conditions (tending, missing parts, chronic, other): the worst one with "+N", colored by danger, all of them on hover
     public class HediffCellColumn : SummaryColumn
     {
         private const float IconSize = 16f;
@@ -28,11 +26,11 @@ namespace ColonistSummary
             float x = rect.x + 6f;
             if (icon != null)
             {
-                CoreWidgets.DrawIcon(new Rect(x, Mathf.Round(rect.center.y - IconSize / 2f), IconSize, IconSize), icon, accent);
+                Skin.Current.DrawIcon(new Rect(x, Mathf.Round(rect.center.y - IconSize / 2f), IconSize, IconSize), icon, accent);
                 x += IconSize + 5f;
             }
-            CoreWidgets.Line(new Rect(x, rect.y, rect.xMax - x - 2f, rect.height), cell.text, DangerLook.Text(cell.danger), GameFont.Small, TextAnchor.MiddleLeft);
-            CoreWidgets.Tip(rect, label, cell.tip, null, accent);
+            Skin.Current.Line(new Rect(x, rect.y, rect.xMax - x - 2f, rect.height), cell.text, DangerLook.Text(cell.danger), TextAnchor.MiddleLeft);
+            Skin.Current.Tip(rect, label, cell.tip, accent);
         }
 
         public override int Compare(PawnSummary a, PawnSummary b) => cellOf(a.Health).rank.CompareTo(cellOf(b.Health).rank);

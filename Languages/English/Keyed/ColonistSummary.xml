@@ -2,10 +2,19 @@
 <LanguageData>
   <ColonistSummary_ClickForInfo>Click for more information.</ColonistSummary_ClickForInfo>
   <ColonistSummary_CurrentTemperature>Current temperature: {0}</ColonistSummary_CurrentTemperature>
-  <ColonistSummary_Failed>The Summary tab hit a problem and stops drawing until the game restarts. The log has the details.</ColonistSummary_Failed>
 
   <ColonistSummary_Settings_TabName>Summary tab</ColonistSummary_Settings_TabName>
   <ColonistSummary_Settings_Window>Window</ColonistSummary_Settings_Window>
+  <ColonistSummary_Settings_FitWidth>Fill the screen's width</ColonistSummary_Settings_FitWidth>
+  <ColonistSummary_Settings_FitWidthTip>Make the Summary tab as wide as the screen.</ColonistSummary_Settings_FitWidthTip>
+  <ColonistSummary_Settings_Width>Window width: {0}</ColonistSummary_Settings_Width>
+  <ColonistSummary_Settings_WidthTip>The width of the Summary tab, as a share of its usual width.</ColonistSummary_Settings_WidthTip>
+  <ColonistSummary_Settings_FitHeight>Fill the screen's height</ColonistSummary_Settings_FitHeight>
+  <ColonistSummary_Settings_FitHeightTip>Make the Summary tab as tall as the screen.</ColonistSummary_Settings_FitHeightTip>
+  <ColonistSummary_Settings_Height>Window height: {0}</ColonistSummary_Settings_Height>
+  <ColonistSummary_Settings_HeightTip>The height of the Summary tab, as a share of its usual height.</ColonistSummary_Settings_HeightTip>
+  <ColonistSummary_Ascending>ascending</ColonistSummary_Ascending>
+  <ColonistSummary_Descending>descending</ColonistSummary_Descending>
   <ColonistSummary_Settings_WindowSummaryFit>{0}, fits the colonists</ColonistSummary_Settings_WindowSummaryFit>
   <ColonistSummary_Settings_FitToColonists>Height fits the colonists</ColonistSummary_Settings_FitToColonists>
   <ColonistSummary_Settings_FitToColonistsTip>Makes the Summary tab only as tall as its colonists need: it sits on the bottom bar, grows upwards as colonists join and shrinks as they leave. The height above is then the most it grows to; past that the list scrolls.\n\nSearching doesn't change its height, so nothing moves under the mouse while you type.</ColonistSummary_Settings_FitToColonistsTip>

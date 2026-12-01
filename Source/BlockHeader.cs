@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
 namespace ColonistSummary
 {
-    // Headings for runs of narrow columns (skills, capacities), drawn like UI Rethemed - Work's job headings in the style chosen there
+    // Drawn like UI Rethemed - Work's job headings, in the style chosen there
     public static class BlockHeader
     {
         private const float LabelRow = 20f;
@@ -32,13 +31,13 @@ namespace ColonistSummary
         public static void Opened()
         {
             style = WorkHeaderStyle.Read();
+            if (style == SkillHeaderStyle.Icons && !Skin.Current.IconHeadings) style = SkillHeaderStyle.Classic;
             outlines = WorkHeaderStyle.Outlines();
             longestLabel = 0f;
             lastOverhang = 0f;
             anyBlock = false;
         }
 
-        // Sizes the headings for the page's shown columns
         public static void Measure(List<SummaryColumn> columns)
         {
             longestLabel = 0f;
@@ -48,11 +47,11 @@ namespace ColonistSummary
             {
                 if (!(columns[i] is BlockColumn block)) continue;
                 anyBlock = true;
-                longestLabel = Mathf.Max(longestLabel, CoreWidgets.Width(block.label) + 6f);
+                longestLabel = Mathf.Max(longestLabel, Skin.Current.Width(block.label) + 6f);
                 if (IsBlockEnd(columns, i))
                 {
                     // How far a block's last classic label reaches past its column
-                    float width = Mathf.Min(CoreWidgets.Width(block.label) + 4f, block.width * 2f - 4f);
+                    float width = Mathf.Min(Skin.Current.Width(block.label) + 4f, block.width * 2f - 4f);
                     lastOverhang = Mathf.Max(lastOverhang, Mathf.Ceil((width - block.width) / 2f));
                 }
             }
@@ -88,7 +87,7 @@ namespace ColonistSummary
             Rect label = default;
             if (style == SkillHeaderStyle.Classic)
             {
-                float width = Mathf.Min(CoreWidgets.Width(column.label) + 4f, cell.width * 2f - 4f);
+                float width = Mathf.Min(Skin.Current.Width(column.label) + 4f, cell.width * 2f - 4f);
                 label = new Rect(Mathf.Round(cell.center.x - width / 2f), 3f + index % 2 * LabelRow, width, LabelRow);
                 hit = new Rect(cell.x + 1f, label.y, cell.width - 2f, cell.height - label.y);
             }
@@ -106,7 +105,7 @@ namespace ColonistSummary
                 over = Mouse.IsOver(hit) || (style == SkillHeaderStyle.Classic && Mouse.IsOver(label));
             }
             over &= Event.current.mousePosition.x >= SummaryTable.NameWidth;
-            float lit = ThemeMotion.Hover(cell, HeadSalt, over);
+            float lit = Skin.Current.Hover(cell, HeadSalt, over);
 
             if (lit > 0f && style == SkillHeaderStyle.Slanted)
             {
@@ -115,10 +114,10 @@ namespace ColonistSummary
             else if (lit > 0f && style != SkillHeaderStyle.Icons)
             {
                 float top = style == SkillHeaderStyle.Classic ? label.yMax : 2f;
-                Rounded.Fill(new Rect(cell.x + 2f, top, cell.width - 4f, cell.yMax - top - 2f), new Color(1f, 1f, 1f, 0.06f * lit));
+                Skin.Current.Face(new Rect(cell.x + 2f, top, cell.width - 4f, cell.yMax - top - 2f), new Color(1f, 1f, 1f, 0.06f * lit));
             }
 
-            Color color = sorted ? Color.white : Color.Lerp(Theme.TextDim, Color.white, lit);
+            Color color = sorted ? Color.white : Color.Lerp(Skin.Current.TextDim, Color.white, lit);
             float foot = cell.yMax - LabelFoot;
             switch (style)
             {
@@ -132,18 +131,18 @@ namespace ColonistSummary
                     IconHeading(cell, column, sorted, lit);
                     break;
                 default:
-                    CoreWidgets.Line(label, column.label, color, GameFont.Small, TextAnchor.MiddleCenter);
+                    Skin.Current.Line(label, column.label, color, TextAnchor.MiddleCenter);
                     float lineBottom = cell.yMax - 12f;
                     if (lineBottom > label.yMax)
                     {
-                        Theme.Fill(new Rect(Mathf.Round(cell.center.x), label.yMax, 1f, lineBottom - label.yMax), Faces.Fade(Color.white, sorted ? 0.5f : 0.15f + 0.25f * lit));
+                        Skin.Current.Fill(new Rect(Mathf.Round(cell.center.x), label.yMax, 1f, lineBottom - label.yMax), Skin.Fade(Color.white, sorted ? 0.5f : 0.15f + 0.25f * lit));
                     }
                     break;
             }
-            if (sorted) CoreWidgets.SortMarker(new Rect(Mathf.Round(cell.center.x) - 4f, cell.yMax - 22f, 8f, 10f), descending);
+            if (sorted) Skin.Current.SortMarker(new Rect(Mathf.Round(cell.center.x) - 4f, cell.yMax - 22f, 8f, 10f), descending);
 
             if (!over) return false;
-            CoreWidgets.Tip(hit, column.label, column.tip);
+            Skin.Current.Tip(hit, column.label, column.tip);
             return Widgets.ButtonInvisible(hit, false);
         }
 
@@ -167,7 +166,7 @@ namespace ColonistSummary
             try
             {
                 Rotate(angle, pivot);
-                CoreWidgets.Line(rect, text, color, GameFont.Small, TextAnchor.MiddleLeft);
+                Skin.Current.Line(rect, text, color, TextAnchor.MiddleLeft);
             }
             finally
             {
@@ -175,8 +174,7 @@ namespace ColonistSummary
             }
         }
 
-        // Rotates about the pivot, then moves the pivot back where it was drawn: the 1.7 GUI backend's rotation drifts with
-        // the window's position and the UI scale. Same correction as UI Rethemed - Work's headings; plain rotation without that backend
+        // Moves the pivot back after rotating: the 1.7 GUI backend's rotation drifts with the window's position and the UI scale, as in UI Rethemed - Work
         private static void Rotate(float angle, Vector2 pivot)
         {
             bool before = DrawnAt(pivot, out Vector2 screen);
@@ -220,13 +218,12 @@ namespace ColonistSummary
         // How far a slanted line's top leans right of its foot
         public static float Slant(float height) => height / SlantTan;
 
-        // A slanted line up the headings from the column edge at lx, as in Work
         public static void ColumnLine(float lx, float height)
         {
             float shift = height / SlantTan;
             Texture2D? edge = EdgeTexture(shift + 3f, height);
             if (edge == null) return;
-            GUI.color = Faces.Fade(Theme.BGLight, 0.9f);
+            GUI.color = Skin.Fade(Skin.Current.BGLight, 0.9f);
             GUI.DrawTexture(new Rect(lx - 1f, 0f, shift + 3f, height), edge);
             GUI.color = Color.white;
         }
@@ -266,7 +263,6 @@ namespace ColonistSummary
         // Session lifetime: hover bands per size, at most eight kept
         private static readonly Dictionary<(int, int, int), Texture2D> bandTexes = new Dictionary<(int, int, int), Texture2D>();
 
-        // Hover fill for a slanted heading: the column's band leaning right with the labels
         private static void SlantedBand(Rect cell, Color color)
         {
             Rect position = new Rect(Mathf.Round(cell.x), cell.y, Mathf.Round(cell.width + cell.height / SlantTan), cell.height);
@@ -315,10 +311,10 @@ namespace ColonistSummary
         {
             float size = Mathf.Min(IconSquare, cell.width - 4f);
             Rect square = new Rect(Mathf.Round(cell.center.x - size / 2f), 4f, size, size);
-            Rounded.Fill(square, Theme.BG);
-            Rounded.Border(square, Color.Lerp(sorted ? Color.white : Theme.BGLight, Color.white, 0.5f * lit));
-            GUI.color = sorted ? Color.white : Color.Lerp(Theme.TextDim, Color.white, lit);
-            CoreWidgets.CenteredIcon(square, column.HeadingIcon, Mathf.Round(size * 0.65f));
+            Skin.Current.Face(square, Skin.Current.BG);
+            Skin.Current.Border(square, Color.Lerp(sorted ? Color.white : Skin.Current.BGLight, Color.white, 0.5f * lit));
+            GUI.color = sorted ? Color.white : Color.Lerp(Skin.Current.TextDim, Color.white, lit);
+            Skin.Current.CenteredIcon(square, column.HeadingIcon, Mathf.Round(size * 0.65f));
             GUI.color = Color.white;
         }
     }

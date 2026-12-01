@@ -1,13 +1,11 @@
 using System.Collections.Generic;
-using UIRethemed.Core;
 using Verse;
 
 namespace ColonistSummary
 {
-    // Window size, as the UI Rethemed tabs offer it, whether the tab shrinks to its rows, hidden columns and who the Health page lists
     public class ColonistSummarySettings : ModSettings
     {
-        public readonly TabSize size = new TabSize(new FloatRange(0.7f, 1.3f), new FloatRange(0.8f, 1.2f), true, true);
+        public readonly WindowSize size = new WindowSize(new FloatRange(0.7f, 1.3f), new FloatRange(0.8f, 1.2f), true);
         public bool fitToColonists = true;
         public bool healthPrisoners = true;
         public bool healthAnimals;

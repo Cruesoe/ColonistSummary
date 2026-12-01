@@ -3,12 +3,13 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // One column of a table page: heading, cell and sort order; built once per session
+    // Built once per session
     public abstract class SummaryColumn
     {
         public string label = "";
         public string tip = "";
-        public Texture? icon;
+        // A UI Rethemed icon name; the vanilla look has no column icons
+        public string iconName = "";
         public float width;
         // Numbers start sorted high to low
         public bool startsDescending = true;
@@ -24,6 +25,8 @@ namespace ColonistSummary
 
         // The DLC the column needs, for the settings page; null when it needs none or it's active
         public virtual string? Requirement => null;
+
+        public Texture? icon => Skin.Current.Icon(iconName);
 
         public bool Shown => Available && !ColonistSummaryMod.Settings.IsHidden(hideKey);
 

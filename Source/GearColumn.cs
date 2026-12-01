@@ -1,12 +1,10 @@
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
 namespace ColonistSummary
 {
-    // Weapons or worn apparel as item slots; hover for the item, click for its info card
     public class GearColumn : SummaryColumn
     {
         private const float SlotSize = 28f;
@@ -56,7 +54,7 @@ namespace ColonistSummary
                 }
                 places = Mathf.Max(1, slots.Count);
             }
-            width = Mathf.Max(CoreWidgets.Width(label) + 24f, places * Step + 8f);
+            width = Mathf.Max(Skin.Current.Width(label) + 24f, places * Step + 8f);
         }
 
         public override void Cell(Rect rect, PawnSummary row)
@@ -82,26 +80,25 @@ namespace ColonistSummary
         private static void Empty(Rect slot)
         {
             if (Event.current.type != EventType.Repaint) return;
-            Rounded.Border(slot, Faces.Fade(Theme.HighlightGray, 0.25f));
+            Skin.Current.Border(slot, Skin.Fade(Skin.Current.Gray, 0.25f));
         }
 
         private static void Item(Rect slot, GearItem item)
         {
             bool over = Mouse.IsOver(slot);
-            float hover = ThemeMotion.Hover(slot, 30413, over);
-            Faces.Slot(slot, Color.Lerp(Theme.HighlightGray, Color.white, 0.4f * hover), 1f);
-            Faces.SlotThing(slot, item.thing, 3f);
+            float hover = Skin.Current.Hover(slot, 30413, over);
+            Skin.Current.Slot(slot, Color.Lerp(Skin.Current.Gray, Color.white, 0.4f * hover), item.thing);
             if (item.condition >= 0f)
             {
                 Rect bar = new Rect(slot.x + 3f, slot.yMax - BarHeight - 2f, slot.width - 6f, BarHeight);
-                Rounded.Fill(bar, Theme.BGDark);
-                Rounded.Fill(new Rect(bar.x, bar.y, Mathf.Max(1f, bar.width * item.condition), bar.height), item.condition < 0.5f ? Theme.HighlightRed : Theme.HighlightGray);
+                Skin.Current.Face(bar, Skin.Current.BGDark);
+                Skin.Current.Face(new Rect(bar.x, bar.y, Mathf.Max(1f, bar.width * item.condition), bar.height), item.condition < 0.5f ? Skin.Current.Red : Skin.Current.Gray);
             }
             if (item.countText != null)
             {
-                CoreWidgets.Line(new Rect(slot.x - 10f, slot.yMax - 18f, slot.width + 12f, 20f), item.countText, Theme.TextBright, GameFont.Small, TextAnchor.LowerRight);
+                Skin.Current.Line(new Rect(slot.x - 10f, slot.yMax - 18f, slot.width + 12f, 20f), item.countText, Skin.Current.TextBright, TextAnchor.LowerRight);
             }
-            CoreWidgets.Tip(slot, item.title, item.tip);
+            Skin.Current.Tip(slot, item.title, item.tip);
             if (Widgets.ButtonInvisible(slot))
             {
                 Find.WindowStack.Add(new Dialog_InfoCard(item.thing));

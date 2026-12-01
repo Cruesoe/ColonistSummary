@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
 using RimWorld;
-using UIRethemed.Core;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse.AI;
@@ -173,7 +172,7 @@ namespace ColonistSummary
             if (newName != name)
             {
                 name = newName;
-                nameWidth = Mathf.Ceil(CoreWidgets.Width(name, GameFont.Small));
+                nameWidth = Mathf.Ceil(Skin.Current.Width(name));
                 RebuildSearch();
             }
             string? titleShort = pawn.Name != null && pawn.story != null && !pawn.IsSubhuman ? pawn.story.TitleShortCap : null;
@@ -236,7 +235,6 @@ namespace ColonistSummary
             jobText = job;
         }
 
-        // Mood against the break thresholds; a mental state replaces it, in red
         private void RefreshMood(Pawn pawn)
         {
             Need_Mood? mood = pawn.needs?.mood;
@@ -258,7 +256,6 @@ namespace ColonistSummary
             moodTip = "ColonistSummary_MoodTip".Translate(mood.MoodString.CapitalizeFirst(), moodLevel.ToStringPercent(), breakMinor.ToStringPercent(), breakMajor.ToStringPercent(), breakExtreme.ToStringPercent());
         }
 
-        // Green when the colonist won't bleed out soon (or is deathless), yellow within a day, red within half a day
         private void RefreshBleeding(Pawn pawn, List<Hediff> hediffs)
         {
             Hediff? bloodLoss = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
@@ -336,9 +333,9 @@ namespace ColonistSummary
             for (int i = 0; i < hediffs.Count; i++)
             {
                 Hediff hediff = hediffs[i];
-                if (!hediff.Visible || !HealthFacts.TryPrognosis(hediff, out HealthFacts.Prognosis p) || !p.immunizable || p.fullyImmune) continue;
+                if (!hediff.Visible || !Skin.Current.TryPrognosis(hediff, out Prognosis p) || !p.immunizable || p.fullyImmune) continue;
                 count++;
-                Danger danger = p.outcome == HealthFacts.Outcome.Fatal ? Danger.Losing : p.outcome == HealthFacts.Outcome.Close ? Danger.Close : Danger.Safe;
+                Danger danger = p.outcome == Outcome.Fatal ? Danger.Losing : p.outcome == Outcome.Close ? Danger.Close : Danger.Safe;
                 float rank = InfectionRank(p, danger);
                 if (worst == null || rank > infectionRank)
                 {
@@ -360,14 +357,14 @@ namespace ColonistSummary
         }
 
         // Losing races first, soonest death first; then close races, then winning ones, the narrowest first
-        private static float InfectionRank(HealthFacts.Prognosis p, Danger danger)
+        private static float InfectionRank(Prognosis p, Danger danger)
         {
             if (danger == Danger.Losing) return 3000f - Mathf.Min(p.daysToDeath, 999f);
             float margin = float.IsInfinity(p.daysToDeath) ? 999f : Mathf.Min(p.daysToDeath - p.daysToImmune, 999f);
             return (danger == Danger.Close ? 2000f : 1000f) - margin;
         }
 
-        private static string InfectionVerdict(HealthFacts.Prognosis p, Danger danger)
+        private static string InfectionVerdict(Prognosis p, Danger danger)
         {
             if (danger == Danger.Losing) return "ColonistSummary_InfectionLosing".Translate(Days(p.daysToDeath));
             if (float.IsInfinity(p.daysToImmune)) return "ColonistSummary_InfectionSafe".Translate();

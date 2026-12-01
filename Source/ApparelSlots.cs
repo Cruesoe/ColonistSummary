@@ -5,8 +5,7 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // Where an apparel item is worn, as a sort key running head to toe: headgear, eyes, then by body height
-    // with outer layers first, utility last
+    // Apparel sort keys, head to toe: headgear, eyes, then by body height with outer layers first, utility last
     public static class ApparelSlots
     {
         private const int HeadgearBand = 1000;
@@ -35,7 +34,7 @@ namespace ColonistSummary
             return highest;
         }
 
-        // Keys for a pawn's apparel, sorted; two items sharing a slot (possible with mods) take the next place
+        // Two items sharing a slot (possible with mods) take the next place
         public static void Assign(List<GearItem> items)
         {
             for (int i = 0; i < items.Count; i++)

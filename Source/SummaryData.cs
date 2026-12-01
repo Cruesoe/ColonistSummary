@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
+using UnityEngine;
 using Verse;
 
 namespace ColonistSummary
 {
-    // Listed rows, the page, search, sorting and title bar counts; rows are rebuilt once a real second while the game runs and when the
-    // page, search, sort or settings change. Lifetime: the window (Clear on open and close); the page and sort choice last for the session.
+    // Lifetime: the window (Clear on open and close); the page and sort choice last for the session.
     public static class SummaryData
     {
         private const float RefreshSeconds = 1f;
@@ -14,7 +13,7 @@ namespace ColonistSummary
         public static readonly List<PawnSummary> all = new List<PawnSummary>();
         public static readonly List<PawnSummary> shown = new List<PawnSummary>();
         public static readonly List<SummaryColumn> columns = new List<SummaryColumn>();
-        public static readonly List<SummaryStat> stats = new List<SummaryStat>();
+        public static readonly List<Stat> stats = new List<Stat>();
 
         public static SummaryPage page = SummaryPage.Summary;
         public static string search = "";
@@ -52,7 +51,7 @@ namespace ColonistSummary
         public static void Refresh()
         {
             int now = Find.TickManager.TicksGame;
-            float realNow = ThemeMotion.Now;
+            float realNow = Time.realtimeSinceStartup;
             if (!dirty && (now == builtTick || realNow - builtAt < RefreshSeconds)) return;
             dirty = false;
             builtTick = now;
@@ -125,6 +124,7 @@ namespace ColonistSummary
             {
                 if (!every[i].Shown) continue;
                 every[i].Measure();
+                if (!(every[i] is BlockColumn)) every[i].width = Mathf.Max(every[i].width, Skin.Current.HeadingWidth(every[i].label));
                 columns.Add(every[i]);
                 columnsWidth += every[i].width;
             }
@@ -175,10 +175,10 @@ namespace ColonistSummary
                 if (!all[i].comfyNow) uncomfortable++;
                 if (all[i].mentalState.Length > 0) mental++;
             }
-            stats.Add(new SummaryStat(SummaryColumns.ColonistsTex, all.Count, Theme.HighlightGreen, "ColonistSummary_Stat_Colonists".Translate(), "ColonistSummary_Stat_ColonistsTip".Translate()));
-            stats.Add(new SummaryStat(SummaryColumns.BleedingTex, bleeding, Theme.HighlightRed, "ColonistSummary_Stat_Bleeding".Translate(), "ColonistSummary_Stat_BleedingTip".Translate()));
-            stats.Add(new SummaryStat(SummaryColumns.MentalTex, mental, Theme.HighlightRed, "ColonistSummary_Stat_Mental".Translate(), "ColonistSummary_Stat_MentalTip".Translate()));
-            stats.Add(new SummaryStat(SummaryColumns.TemperatureTex, uncomfortable, Theme.HighlightYellow, "ColonistSummary_Stat_Uncomfortable".Translate(), "ColonistSummary_Stat_UncomfortableTip".Translate()));
+            stats.Add(new Stat(SummaryColumns.ColonistsIcon, all.Count, Skin.Current.Green, "ColonistSummary_Stat_Colonists".Translate(), "ColonistSummary_Stat_ColonistsTip".Translate()));
+            stats.Add(new Stat(SummaryColumns.BleedingIcon, bleeding, Skin.Current.Red, "ColonistSummary_Stat_Bleeding".Translate(), "ColonistSummary_Stat_BleedingTip".Translate()));
+            stats.Add(new Stat(SummaryColumns.MentalIcon, mental, Skin.Current.Red, "ColonistSummary_Stat_Mental".Translate(), "ColonistSummary_Stat_MentalTip".Translate()));
+            stats.Add(new Stat(SummaryColumns.TemperatureIcon, uncomfortable, Skin.Current.Yellow, "ColonistSummary_Stat_Uncomfortable".Translate(), "ColonistSummary_Stat_UncomfortableTip".Translate()));
         }
 
         private static void HealthStats()
@@ -201,11 +201,11 @@ namespace ColonistSummary
             {
                 if (maps[i].IsPlayerHome) medicine += maps[i].resourceCounter.GetCountIn(ThingCategoryDefOf.Medicine);
             }
-            stats.Add(new SummaryStat(SummaryColumns.DownedTex, downed, Theme.HighlightRed, "ColonistSummary_Stat_Downed".Translate(), "ColonistSummary_Stat_DownedTip".Translate()));
-            stats.Add(new SummaryStat(SummaryColumns.TendingTex, tending, Theme.HighlightYellow, "ColonistSummary_Stat_Tending".Translate(), "ColonistSummary_Stat_TendingTip".Translate()));
-            stats.Add(new SummaryStat(SummaryColumns.OperationsTex, surgery, Theme.HighlightGreen, "ColonistSummary_Stat_Surgery".Translate(), "ColonistSummary_Stat_SurgeryTip".Translate()));
-            stats.Add(new SummaryStat(SummaryColumns.BleedingTex, bleeding, Theme.HighlightRed, "ColonistSummary_Stat_Bleeding".Translate(), "ColonistSummary_Stat_BleedingTip".Translate()));
-            stats.Add(new SummaryStat(SummaryColumns.MedicineTex, medicine, Theme.HighlightGreen, "ColonistSummary_Stat_Medicine".Translate(), "ColonistSummary_Stat_MedicineTip".Translate()));
+            stats.Add(new Stat(SummaryColumns.DownedIcon, downed, Skin.Current.Red, "ColonistSummary_Stat_Downed".Translate(), "ColonistSummary_Stat_DownedTip".Translate()));
+            stats.Add(new Stat(SummaryColumns.TendingIcon, tending, Skin.Current.Yellow, "ColonistSummary_Stat_Tending".Translate(), "ColonistSummary_Stat_TendingTip".Translate()));
+            stats.Add(new Stat(SummaryColumns.OperationsIcon, surgery, Skin.Current.Green, "ColonistSummary_Stat_Surgery".Translate(), "ColonistSummary_Stat_SurgeryTip".Translate()));
+            stats.Add(new Stat(SummaryColumns.BleedingIcon, bleeding, Skin.Current.Red, "ColonistSummary_Stat_Bleeding".Translate(), "ColonistSummary_Stat_BleedingTip".Translate()));
+            stats.Add(new Stat(SummaryColumns.MedicineIcon, medicine, Skin.Current.Green, "ColonistSummary_Stat_Medicine".Translate(), "ColonistSummary_Stat_MedicineTip".Translate()));
         }
 
         // Ties keep the usual order

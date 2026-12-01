@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
 using RimWorld;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -122,7 +121,7 @@ namespace ColonistSummary
                 capAble[i] = able;
                 capLevel[i] = level;
                 capText[i] = able ? level.ToStringPercent() : "";
-                capColor[i] = level > 1.001f ? Theme.TextGreen : level >= 0.999f ? Theme.TextDim : level >= 0.5f ? Theme.TextYellow : Theme.TextRed;
+                capColor[i] = level > 1.001f ? Skin.Current.TextGreen : level >= 0.999f ? Skin.Current.TextDim : level >= 0.5f ? Skin.Current.TextYellow : Skin.Current.TextRed;
                 capTip[i] = able ? HealthCardUtility.GetPawnCapacityTip(pawn, def) : "";
             }
         }
@@ -203,7 +202,6 @@ namespace ColonistSummary
             sb.Clear();
         }
 
-        // Condition with its stage and body part, as the Health tab lists it
         private static string Line(Hediff hediff) => hediff.Part != null ? hediff.LabelCap + " (" + hediff.Part.Label + ")" : hediff.LabelCap;
     }
 }

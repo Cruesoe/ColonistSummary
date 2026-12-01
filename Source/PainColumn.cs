@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace ColonistSummary
 {
-    // Pain level in the vanilla Health tab's words and colors; hover for what's causing it
     public class PainColumn : TextColumn
     {
         public PainColumn()

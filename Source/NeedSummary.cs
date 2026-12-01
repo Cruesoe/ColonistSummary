@@ -3,7 +3,7 @@ using Verse;
 
 namespace ColonistSummary
 {
-    // One need's level for its bar: red under 15%, yellow under 30%; level is -1 when the pawn lacks the need
+    // Level is -1 when the pawn lacks the need
     public class NeedSummary
     {
         public float level = -1f;
