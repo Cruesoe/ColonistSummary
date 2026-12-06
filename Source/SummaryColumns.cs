@@ -72,6 +72,7 @@ namespace ColonistSummary
             Add(page, choices, new ArmorColumn(1), "Blunt", ArmorIcon);
             Add(page, choices, new ArmorColumn(2), "Heat", ArmorIcon);
             Add(page, choices, new ComfortColumn(), "Comfort", TemperatureIcon);
+            Add(page, choices, new MoveSpeedColumn(), "MoveSpeed", "person-simple-run");
 
             page = HealthPage;
             choices = HealthChoices;
