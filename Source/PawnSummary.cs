@@ -37,6 +37,10 @@ namespace ColonistSummary
         public string comfyText = "";
         public bool comfyNow;
         public string comfyTip = "";
+        public float moveSpeed = -1f;
+        public string moveSpeedText = "";
+        // The vanilla info card's breakdown, rebuilt when the speed changes
+        public string moveSpeedTip = "";
 
         private int statsTick = int.MinValue;
         private int statsHediffCount = -1;
@@ -211,6 +215,14 @@ namespace ColonistSummary
             float ambient = pawn.AmbientTemperature;
             comfyNow = ambient >= comfyMin && ambient <= comfyMax;
             comfyTip = "ColonistSummary_CurrentTemperature".Translate(ambient.ToStringTemperature("F0"));
+
+            float speed = pawn.GetStatValue(StatDefOf.MoveSpeed);
+            if (speed != moveSpeed)
+            {
+                moveSpeed = speed;
+                moveSpeedText = StatDefOf.MoveSpeed.ValueToString(speed);
+                moveSpeedTip = StatDefOf.MoveSpeed.Worker.GetExplanationFull(StatRequest.For(pawn), ToStringNumberSense.Absolute, speed);
+            }
 
             ageTicks = (int)(pawn.ageTracker.AgeBiologicalTicks / 2500L);
             ageText = pawn.ageTracker.AgeBiologicalYears.ToStringCached();

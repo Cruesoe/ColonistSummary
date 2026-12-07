@@ -83,6 +83,8 @@
   <ColonistSummary_Column_HeatTip>Overall heat armor, from apparel and body. The bar fills at 100%.</ColonistSummary_Column_HeatTip>
   <ColonistSummary_Column_Comfort>Comfortable</ColonistSummary_Column_Comfort>
   <ColonistSummary_Column_ComfortTip>Comfortable temperature range, in green while the current temperature is inside it. Sorts by the lowest comfortable temperature.</ColonistSummary_Column_ComfortTip>
+  <ColonistSummary_Column_MoveSpeed>Move speed</ColonistSummary_Column_MoveSpeed>
+  <ColonistSummary_Column_MoveSpeedTip>Move speed in cells per second. Hover over a cell for the breakdown.</ColonistSummary_Column_MoveSpeedTip>
   <ColonistSummary_Column_Job>Doing</ColonistSummary_Column_Job>
   <ColonistSummary_Column_JobTip>What each colonist is doing right now, as their inspect pane says.</ColonistSummary_Column_JobTip>
   <ColonistSummary_InCaravan>In caravan: {0}</ColonistSummary_InCaravan>
