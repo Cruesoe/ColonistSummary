@@ -26,6 +26,7 @@ namespace ColonistSummaryUIRethemed
         static CoreSkin()
         {
             Use(new CoreSkin());
+            SettingsWindow.UseTheme(ColonistSummaryMod.Instance);
         }
 
         public CoreSkin()
