@@ -234,7 +234,19 @@ namespace ColonistSummary
         public virtual void Tip(Rect rect, string title, string? body, Color? accent = null)
         {
             if (HoldTips || !Mouse.IsOver(rect)) return;
-            TooltipHandler.TipRegion(rect, body.NullOrEmpty() ? title : body);
+            TooltipHandler.TipRegion(rect, new TipSignal(body.NullOrEmpty() ? title : body, TipId(rect)));
+        }
+
+        // Keyed by the region, not the text, so a tip whose text changes while shown stays open
+        protected static int TipId(Rect rect)
+        {
+            unchecked
+            {
+                int hash = (int)rect.x;
+                hash = hash * 397 ^ (int)rect.y;
+                hash = hash * 397 ^ (int)rect.width;
+                return hash * 397 ^ (int)rect.height;
+            }
         }
 
         public virtual void SkillTip(Rect rect, int id, SkillRecord record)

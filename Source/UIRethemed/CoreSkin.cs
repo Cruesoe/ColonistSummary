@@ -26,6 +26,7 @@ namespace ColonistSummaryUIRethemed
         static CoreSkin()
         {
             Use(new CoreSkin());
+            SettingsWindow.UseTheme(ColonistSummaryMod.Instance);
         }
 
         public CoreSkin()
@@ -215,7 +216,10 @@ namespace ColonistSummaryUIRethemed
 
         public override float HeadingWidth(string label) => 0f;
 
-        public override void Tip(Rect rect, string title, string? body, Color? accent = null) => CoreWidgets.Tip(rect, title, body, null, accent);
+        public override void Tip(Rect rect, string title, string? body, Color? accent = null)
+        {
+            if (!CoreWidgets.HoldTips) HoverCard.Region(rect, TipId(rect), title, body, accent);
+        }
 
         public override void SkillTip(Rect rect, int id, SkillRecord record)
         {
