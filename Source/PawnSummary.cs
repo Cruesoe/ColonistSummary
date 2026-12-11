@@ -196,7 +196,7 @@ namespace ColonistSummary
             if (xenotype != tipXenotype)
             {
                 tipXenotype = xenotype;
-                xenotypeTip = pawn.genes != null ? pawn.genes.XenotypeLabelCap : "";
+                xenotypeTip = ModsConfig.BiotechActive && pawn.genes != null ? pawn.genes.XenotypeLabelCap : "";
             }
 
             // Armor depends on worn apparel and body armor from health conditions
