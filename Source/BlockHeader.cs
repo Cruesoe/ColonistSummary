@@ -7,6 +7,7 @@ using Verse;
 namespace ColonistSummary
 {
     // Drawn like UI Rethemed - Work's job headings, in the style chosen there
+    [StaticConstructorOnStartup]
     public static class BlockHeader
     {
         private const float LabelRow = 20f;
